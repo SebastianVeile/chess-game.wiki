@@ -1,7 +1,7 @@
 
 
 
-This page contains descriptions of the general logic behind finding possible moves for all non-sliding pieces. Those pieces are kings, knights and pawns
+This page contains descriptions of the general logic behind finding possible moves for pawns using bitboards.
 # Prerequisites to follow along:
 * Understanding Bit-shifting - https://www.interviewcake.com/concept/java/bit-shift
 * Understanding bitwise operations
