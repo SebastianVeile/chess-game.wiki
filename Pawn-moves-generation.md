@@ -49,10 +49,10 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 </table>
 
 ## Finding Possible moves
-Since there are 4 possible pawn moves these bits can basically be simulated with 4 bitshift operations.
+Since there are 4 possible pawn moves these moves can basically be generated with 4 bitshift operations.
 
 ### Single-push
-To simulate the pawn moving one step forward, we can bitshift the pawn bitboard 8 to the left. `(Pawn-bitboard << 8)`
+To generate the pawn moving one step forward, we can bitshift the pawn bitboard 8 to the left. `(Pawn-bitboard << 8)`
 We also need to make sure there are currently no other pieces blocking this square. - `(Pawn-bitboard << 8) & empty-squares`
 <table style="width:100%">
 <tr>
@@ -114,7 +114,7 @@ We also need to make sure there are currently no other pieces blocking this squa
 </table>
 
 ### Double-push
-Simulating double-push is not as simple as bit-shifting by 16. If we only bitshift 16, we do not account for a blocking piece on the square right in front. Therefore the possibility of moving two steps is dependent on if single-push is possible. If so we can bitshift an additional 8 bits to the left `(single-push << 8)`. <br>
+Generating double-push is not as simple as bit-shifting by 16. If we only bitshift 16, we do not account for a blocking piece on the square right in front. Therefore the possibility of moving two steps is dependent on if single-push is possible. If so we can bitshift an additional 8 bits to the left `(single-push << 8)`. <br>
 Double-move is only possible if the pawn is located on its initial square. To account for this we can check if the result of single-push is on rank 3 `((single-push & rank3) << 8)`. <br>
 To also account for possible blocking pieces we use bit-wise on empty-squares `((Single-push & Rank-3) << 8) & Empty-squares`.
 
@@ -239,7 +239,7 @@ To also account for possible blocking pieces we use bit-wise on empty-squares `(
 
 
 ### Diagonal left attack
-Simulating left diagonal attack is very similar to single push. Instead of bitshifting 8 to the left, we instead bitshift by 9.  (Pawn-bitboard << 9) This simmulates the piece has moved one square up and left. Then we also need to take into account if an opponent piece is already there.  ((Pawn-bitboard << 9)& Opponent-pieces) We cannot attack if there is no opponent piece. 
+Generating left diagonal attack is very similar to single push. Instead of bitshifting 8 to the left, we instead bitshift by 9.  (Pawn-bitboard << 9) This simmulates the piece has moved one square up and left. Then we also need to take into account if an opponent piece is already there.  ((Pawn-bitboard << 9)& Opponent-pieces) We cannot attack if there is no opponent piece. 
 
 
 <table style="width:100%">
