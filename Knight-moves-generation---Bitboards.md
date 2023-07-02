@@ -1,5 +1,5 @@
 
-This page contains descriptions of the general logic behind finding possible moves for knights.
+This page contains descriptions of the general logic behind finding possible moves for knights using bitboards.
 This page will go into much less detail than the [Pawn move generation page](https://github.com/Jonas-DaiMa/chess-game/wiki/Pawn-move-generation) so it is recommended to read that first.
 # Prerequisites to follow along:
 * Understanding Bit-shifting - https://www.interviewcake.com/concept/java/bit-shift
