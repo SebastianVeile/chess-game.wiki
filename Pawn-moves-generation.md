@@ -490,7 +490,7 @@ We then end up with the following operation ((Pawn bitboard << 9) & not-A-file &
 7  0  0  0  0  0  0  0  0
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
+4  0  0  0  0  1  0  0  0
 3  0  1  0  0  0  0  0  0
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
